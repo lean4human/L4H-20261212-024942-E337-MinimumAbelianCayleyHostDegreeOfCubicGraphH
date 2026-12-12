@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024942-E337-MinimumAbelianCayleyHostDegreeOfCubicGraphH",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the minimum degree $\\rho_{\\mathrm{ab}}(H)$ of a finite abelian Cayley graph containing $H$ as an induced subgraph. The source gives $6\\leq \\rho_{\\mathrm{ab}}(H)\\leq 8$.\n\nGive the exact integer $d$ in $\\{6,7,8\\}$, exhibit a host of degree $d$, and prove that every finite abelian Cayley host of $H$ has degree at least $d$.",
+          "title": "Minimum abelian Cayley host degree of the cubic graph H",
+          "value": "Determines the least number of neighbors per host vertex needed to realize the cubic graph H as an induced subgraph of a finite abelian Cayley graph."
+        },
+        "zh": {
+          "statement": "确定以 $H$ 为诱导子图的有限阿贝尔凯莱图的最小度数 $\\rho_{\\mathrm{ab}}(H)$。原文给出 $6\\leq \\rho_{\\mathrm{ab}}(H)\\leq 8$。\n\n请从 $\\{6,7,8\\}$ 中给出确切的整数 $d$，构造一个度数为 $d$ 的宿主，并证明 $H$ 的每个有限阿贝尔凯莱宿主的度数都至少为 $d$。",
+          "title": "三正则图 H 的最小阿贝尔凯莱宿主度数",
+          "value": "确定在有限阿贝尔凯莱图中诱导实现三正则图 H 时，每个宿主顶点所需的最少邻点数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rigobert Fokam Souop",
+          "Laurent Bitjoka"
+        ],
+        "locator": "Section Eight, Problem One, the first requested minimum in the opening sentence. The graph is the one shown in Figure Three and defined immediately before Proposition Four dot Nineteen. Definition Four dot Twenty-Four specifies the degree minimum.",
+        "path": "README.md",
+        "prior_credit": "Fokam Souop and Bitjoka prove the degree lower bound of six in Theorem Four dot Twenty-One and construct a host of degree eight in Theorem Four dot Twenty-Two and Table One. Proposition Five dot Four retains that range. Theorem Five dot One determines the separate minimum host order by certified SAT computations.",
+        "revision": "df6c00eca38cdccd988b59f65b8bbd52a4c28048",
+        "sha256": "96c35cae7a018f89ce5196764c7a847b2d9f29f46163516ad88755485f94c4a9"
+      },
+      "state": "preparing",
+      "target_digest": "91089c91b3fe713e37fd46f73fb7083fff872f24f320062bcd316b5b931a6248"
+    }
+  }
 }
