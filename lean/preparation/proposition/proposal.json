@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "To form $J$, take the complete graph on vertices $a,b,c,d$ and subdivide the edge $cd$ by a new vertex $s$.",
+      "id": "subdivided-block",
+      "lean_fragment": "def subdividedK4Adj (u v : Fin 5) : Prop :=\n  u ≠ v ∧\n    ((u < 4 ∧ v < 4 ∧ ¬ ((u = 2 ∧ v = 3) ∨ (u = 3 ∧ v = 2))) ∨\n      (u = 4 ∧ (v = 2 ∨ v = 3)) ∨\n      (v = 4 ∧ (u = 2 ∨ u = 3)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $H$ consists of three disjoint copies of $J$ and a common vertex $z$, joined in each copy only to its subdivision vertex.",
+      "id": "central-attachment",
+      "lean_fragment": "def hAdj : Option (Fin 3 × Fin 5) → Option (Fin 3 × Fin 5) → Prop\n  | none, none => False\n  | none, some (_, v) => v = 4\n  | some (_, u), none => u = 4\n  | some (i, u), some (j, v) => i = j ∧ subdividedK4Adj u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A host $\\operatorname{Cay}(\\Gamma,S)$ uses a finite abelian group $\\Gamma$ written additively and a connection set $S\\subseteq\\Gamma\\setminus\\{0\\}$ with $S=-S$.",
+      "id": "finite-abelian-host",
+      "lean_fragment": "def isHCayleyConnectionSet {A : Type} [AddCommGroup A] (S : Finset A) : Prop :=\n  0 ∉ S ∧ (∀ a : A, a ∈ S ↔ -a ∈ S) ∧\n    ∃ f : Option (Fin 3 × Fin 5) ↪ A,\n      ∀ u v : Option (Fin 3 × Fin 5), hAdj u v ↔ f u - f v ∈ S\n\ndef hHasAbelianCayleyHostDegree (d : ℕ) : Prop :=\n  ∃ (A : Type) (instA : AddCommGroup A) (_finite : Finite A) (S : Finset A),\n    @isHCayleyConnectionSet A instA S ∧ S.card = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An induced embedding is an injection $\\lambda\\colon V(H)\\to\\Gamma$ such that for every pair of distinct vertices $u,v$, they are adjacent in $H$ if and only if $\\lambda(u)-\\lambda(v)\\in S$.",
+      "id": "induced-embedding",
+      "lean_fragment": "def isHCayleyConnectionSet {A : Type} [AddCommGroup A] (S : Finset A) : Prop :=\n  0 ∉ S ∧ (∀ a : A, a ∈ S ↔ -a ∈ S) ∧\n    ∃ f : Option (Fin 3 × Fin 5) ↪ A,\n      ∀ u v : Option (Fin 3 × Fin 5), hAdj u v ↔ f u - f v ∈ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The host has degree $|S|$. The minimum ranges over all finite abelian group orders, and the host may be disconnected.",
+      "id": "degree-and-host-domain",
+      "lean_fragment": "def hHasAbelianCayleyHostDegree (d : ℕ) : Prop :=\n  ∃ (A : Type) (instA : AddCommGroup A) (_finite : Finite A) (S : Finset A),\n    @isHCayleyConnectionSet A instA S ∧ S.card = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the minimum degree $\\rho_{\\mathrm{ab}}(H)$ of a finite abelian Cayley graph containing $H$ as an induced subgraph. The source gives $6\\leq \\rho_{\\mathrm{ab}}(H)\\leq 8$.\n\nGive the exact integer $d$ in $\\{6,7,8\\}$, exhibit a host of degree $d$, and prove that every finite abelian Cayley host of $H$ has degree at least $d$.",
+      "id": "attained-global-minimum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ d : ℕ,\n    (d = 6 ∨ d = 7 ∨ d = 8) ∧\n    hHasAbelianCayleyHostDegree d ∧\n    ∀ k : ℕ, hHasAbelianCayleyHostDegree k → d ≤ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-df6c00eca38cdccd988b59f65b8bbd52a4c28048",
+  "reading": {
+    "en": {
+      "contribution": "Give the exact degree among six, seven and eight, construct a host of that degree, and prove the corresponding lower bound over all finite abelian Cayley hosts of H.",
+      "credit": "Rigobert Fokam Souop and Laurent Bitjoka ask for this value in the first part of Problem One. They prove the lower bound of six and exhibit a host of degree eight. Their certified minimum host order of thirty-six concerns the separate order question.",
+      "motivation": "The paper places the smallest degree of a finite abelian Cayley host for the cubic graph H between six and eight. Determining the exact value resolves how many neighbors per host vertex are needed to realize this particular graph as an induced subgraph.",
+      "statement": "Determine the minimum degree $\\rho_{\\mathrm{ab}}(H)$ of a finite abelian Cayley graph containing $H$ as an induced subgraph. The source gives $6\\leq \\rho_{\\mathrm{ab}}(H)\\leq 8$.\n\nGive the exact integer $d$ in $\\{6,7,8\\}$, exhibit a host of degree $d$, and prove that every finite abelian Cayley host of $H$ has degree at least $d$.",
+      "title": "Minimum abelian Cayley host degree of the cubic graph H"
+    },
+    "zh": {
+      "contribution": "从六、七、八中给出确切度数，构造达到该度数的宿主，并对容纳 H 的所有有限阿贝尔凯莱宿主证明相同的度数下界。",
+      "credit": "里戈贝尔·福卡姆·苏普与洛朗·比乔卡在问题一的第一个子问中提出这一问题。他们证明了六的下界，并构造了度数为八的宿主。经认证的最小宿主阶数三十六对应另一项阶数问题。",
+      "motivation": "论文把三正则图 H 的有限阿贝尔凯莱宿主的最小度数限定在六至八。求出确切值即可确定把这张图实现为诱导子图时，每个宿主顶点至少需要几个邻点。",
+      "statement": "确定以 $H$ 为诱导子图的有限阿贝尔凯莱图的最小度数 $\\rho_{\\mathrm{ab}}(H)$。原文给出 $6\\leq \\rho_{\\mathrm{ab}}(H)\\leq 8$。\n\n请从 $\\{6,7,8\\}$ 中给出确切的整数 $d$，构造一个度数为 $d$ 的宿主，并证明 $H$ 的每个有限阿贝尔凯莱宿主的度数都至少为 $d$。",
+      "title": "三正则图 H 的最小阿贝尔凯莱宿主度数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024942-E337-MinimumAbelianCayleyHostDegreeOfCubicGraphH",
+  "review_scope": {
+    "boundary_cases": "The target allows disconnected Cayley hosts and nonzero involutions. Equal source vertices satisfy the extra Lean equivalence because adjacency is irreflexive and zero is excluded from the connection set.",
+    "correspondence": {
+      "conclusion": "The answer must specify one exact degree, exhibit a host attaining it and bound below the degree of every host by that same integer.",
+      "correspondence": "The Lean block and attachment relations encode the fixed graph. The existential degree satisfies the candidate range, a same-degree host predicate and an inequality for every degree with a host.",
+      "definitions": "Definition Four dot One gives the block. The construction before Proposition Four dot Nineteen and Figure Three fix H. Definitions Two dot One and Four dot Twenty-Four give the host convention and the minimum over all orders.",
+      "hypotheses": "The host group is finite and abelian. Its connection set is inverse closed and excludes zero. The source vertices are labelled injectively with adjacency equivalent to membership of the difference.",
+      "reviewer": "site-review-nK2RKcWm4tx0GVBuQnLUxXsPgyZrB1tDkjbISEJFiQ0",
+      "scope": "The first value in Problem One is independently requested for H. The numeral is an explicit manuscript deliverable. The Lean proposition expresses existence of an attained minimum in the specified interval.",
+      "source_statement": "Section Eight, Problem One first asks for the minimum degree for the cubic graph H, with three candidate integers from six to eight."
+    },
+    "dependencies": "The graph and host predicates are defined in the frozen target with Mathlib. The source definitions and reported outer bounds provide the literary context for the minimum problem.",
+    "domains": "The source graph has sixteen vertices. The host group ranges over every finite abelian group up to transport to a finite carrier. The degree ranges over natural numbers.",
+    "nonvacuity": "Theorem Four dot Twenty-Two and Table One give an induced host of degree eight on a group of order thirty-six, so at least one feasible host exists.",
+    "preparer": "site-publication-df6c00eca38cdccd988b59f65b8bbd52a4c28048",
+    "reviewer": "site-review-nK2RKcWm4tx0GVBuQnLUxXsPgyZrB1tDkjbISEJFiQ0",
+    "source_sha256": "96c35cae7a018f89ce5196764c7a847b2d9f29f46163516ad88755485f94c4a9",
+    "target_digest": "91089c91b3fe713e37fd46f73fb7083fff872f24f320062bcd316b5b931a6248"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rigobert Fokam Souop",
+      "Laurent Bitjoka"
+    ],
+    "locator": "Section Eight, Problem One, the first requested minimum in the opening sentence. The graph is the one shown in Figure Three and defined immediately before Proposition Four dot Nineteen. Definition Four dot Twenty-Four specifies the degree minimum.",
+    "path": "README.md",
+    "prior_credit": "Fokam Souop and Bitjoka prove the degree lower bound of six in Theorem Four dot Twenty-One and construct a host of degree eight in Theorem Four dot Twenty-Two and Table One. Proposition Five dot Four retains that range. Theorem Five dot One determines the separate minimum host order by certified SAT computations.",
+    "revision": "df6c00eca38cdccd988b59f65b8bbd52a4c28048",
+    "sha256": "96c35cae7a018f89ce5196764c7a847b2d9f29f46163516ad88755485f94c4a9"
+  },
+  "source_digest": "96c35cae7a018f89ce5196764c7a847b2d9f29f46163516ad88755485f94c4a9",
+  "sources": {
+    "README.md": {
+      "sha256": "96c35cae7a018f89ce5196764c7a847b2d9f29f46163516ad88755485f94c4a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- The vertices a, b, c, d, s of a copy of J have indices 0 through 4.\ndef subdividedK4Adj (u v : Fin 5) : Prop :=\n  u ≠ v ∧\n    ((u < 4 ∧ v < 4 ∧ ¬ ((u = 2 ∧ v = 3) ∨ (u = 3 ∧ v = 2))) ∨\n      (u = 4 ∧ (v = 2 ∨ v = 3)) ∨\n      (v = 4 ∧ (u = 2 ∨ u = 3)))\n\n-- The central vertex z is none. Each other vertex belongs to one of three copies.\ndef hAdj : Option (Fin 3 × Fin 5) → Option (Fin 3 × Fin 5) → Prop\n  | none, none => False\n  | none, some (_, v) => v = 4\n  | some (_, u), none => u = 4\n  | some (i, u), some (j, v) => i = j ∧ subdividedK4Adj u v\n\ndef isHCayleyConnectionSet {A : Type} [AddCommGroup A] (S : Finset A) : Prop :=\n  0 ∉ S ∧ (∀ a : A, a ∈ S ↔ -a ∈ S) ∧\n    ∃ f : Option (Fin 3 × Fin 5) ↪ A,\n      ∀ u v : Option (Fin 3 × Fin 5), hAdj u v ↔ f u - f v ∈ S\n\ndef hHasAbelianCayleyHostDegree (d : ℕ) : Prop :=\n  ∃ (A : Type) (instA : AddCommGroup A) (_finite : Finite A) (S : Finset A),\n    @isHCayleyConnectionSet A instA S ∧ S.card = d\n\ndef wishpool_target_prop : Prop :=\n  ∃ d : ℕ,\n    (d = 6 ∨ d = 7 ∨ d = 8) ∧\n    hHasAbelianCayleyHostDegree d ∧\n    ∀ k : ℕ, hHasAbelianCayleyHostDegree k → d ≤ k\n",
+    "state": "preparing",
+    "target_digest": "91089c91b3fe713e37fd46f73fb7083fff872f24f320062bcd316b5b931a6248"
+  },
+  "target_id": "proposition"
+}

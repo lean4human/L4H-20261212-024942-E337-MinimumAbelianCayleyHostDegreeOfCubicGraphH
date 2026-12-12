@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The predicate is false on all diagonal pairs and for pairs joining vertex four to index zero or one.",
+      "clause": "subdivided-block",
+      "conclusion": "The removed edge is replaced by the two edges from its endpoints to vertex four. The other five complete graph edges stay present.",
+      "definitions": "The four original complete graph vertices have indices zero through three. The subdivision vertex has index four.",
+      "dependencies": "The definition uses comparison and equality on five indexed vertices and keeps the subdivided edge endpoints in view.",
+      "hypotheses": "Among the original vertices, distinctness is required and the pair of indices two and three is excluded in both orders.",
+      "nonvacuity": "The predicate realizes the seven edges listed in Definition Four dot One, including both edges incident to the subdivision vertex.",
+      "quantifiers": "The adjacency predicate applies to every ordered pair of vertices in the five vertex block.",
+      "scope_and_credit": "Fokam Souop and Bitjoka give the block in Definition Four dot One as part of their construction of the tree family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The center has no loop. Distinct blocks have no direct edges and the center has no edge to any other interior vertex.",
+      "clause": "central-attachment",
+      "conclusion": "The resulting graph has sixteen vertices and exactly three center edges, one to the subdivision vertex of each block.",
+      "definitions": "The absent option is the central vertex. Every present option records the block and its internal vertex.",
+      "dependencies": "The construction uses the subdivided block adjacency and the singleton tree case of the construction before Proposition Four dot Nineteen.",
+      "hypotheses": "An edge with two present options requires equal block indices. An edge to the center requires index four inside the block.",
+      "nonvacuity": "Each block is connected and the three attachment edges make the whole graph connected. All vertices have degree three.",
+      "quantifiers": "Each noncentral vertex is indexed by a choice of one of three blocks and one of five vertices within that block.",
+      "scope_and_credit": "Figure Three fixes the graph for this question. Proposition Four dot Twenty credits Wallis and Chartrand and coauthors for the earlier extremal graph result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonzero element equal to its own inverse may occur as a single member. The set need not generate the entire group.",
+      "clause": "finite-abelian-host",
+      "conclusion": "The chosen data define an undirected loopless Cayley graph with the connection set giving the differences for adjacency.",
+      "definitions": "The group has the paper’s additive operation and the connection set is represented as a finite set on that carrier.",
+      "dependencies": "Additive commutative group operations, finiteness and finite sets provide the conditions from Definition Two dot One.",
+      "hypotheses": "Zero is excluded. Membership of an element is equivalent to membership of its additive inverse.",
+      "nonvacuity": "Theorem Four dot Twenty-Two and Table One give such a finite group and connection set for the graph in scope.",
+      "quantifiers": "For any offered degree, a host is witnessed by a group carrier, its additive commutative group structure, finiteness, and a connection set.",
+      "scope_and_credit": "Definition Two dot One and the preceding paragraph give the host convention used by both authors for Problem One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a coincident pair the graph has no loop and the difference is zero. Thus both sides are false and the extra Lean case is automatic.",
+      "clause": "induced-embedding",
+      "conclusion": "Adjacency is equivalent in both directions to membership of the difference in the connection set, so the image is induced.",
+      "definitions": "The function embedding supplies injectivity. The chosen difference of group labels uses the same order as the paper.",
+      "dependencies": "This row uses the previously defined graph adjacency along with zero exclusion and additive inverse closure from the host.",
+      "hypotheses": "For distinct vertices the condition applies to adjacent and nonadjacent pairs. Zero exclusion also handles coincident vertices.",
+      "nonvacuity": "The explicit table of labellings in Theorem Four dot Twenty-Two supplies an induced witness for H.",
+      "quantifiers": "A single injective labelling of the sixteen vertices is required to satisfy the equivalence for every ordered vertex pair.",
+      "scope_and_credit": "Definition Two dot One specifies induced embeddings. Figure Three determines which edges the labelling must preserve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Disconnected hosts and involutions are permitted. Any finite carrier can be transported to a finite ordinal in the universe used here.",
+      "clause": "degree-and-host-domain",
+      "conclusion": "Each true degree predicate means there is a finite abelian Cayley host of that exact degree anywhere in the allowed host domain.",
+      "definitions": "Equality with the cardinality of the connection set means exact host degree. One neighbor corresponds to each connection element.",
+      "dependencies": "The predicate uses the chosen additive group structure to check the embedding and counts the same set used for adjacency.",
+      "hypotheses": "The group must be finite and must satisfy the induced embedding predicate. Finiteness comes with no numerical bound on the group order.",
+      "nonvacuity": "Theorem Four dot Twenty-Two exhibits degree eight on a group of order thirty-six, so the feasible degree set is inhabited.",
+      "quantifiers": "The degree predicate existentially ranges over finite abelian group carriers, group structures and connection sets for each natural degree.",
+      "scope_and_credit": "Definition Four dot Twenty-Four minimizes over all orders. The paper treats minimum group order as a separate quantity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A degree-eight answer must exclude degrees six and seven at every group order. A degree-seven answer must exclude degree six at every order.",
+      "clause": "attained-global-minimum",
+      "conclusion": "Any complete answer provides the numeral, a host realizing it and a universal lower bound of that same value.",
+      "definitions": "The defining minimum of the host degree set is expressed by a feasible degree that is less than or equal to every feasible degree.",
+      "dependencies": "Definition Four dot Twenty-Four gives the minimum. Theorems Four dot Twenty-One and Four dot Twenty-Two supply the outer bounds.",
+      "hypotheses": "The candidate is six, seven or eight, as stated in Problem One. The competitor condition covers exactly the finite abelian hosts of H.",
+      "nonvacuity": "The known degree-eight host avoids a vacuous feasible set. The shared attained witness rules out an unattained lower bound.",
+      "quantifiers": "One natural degree is shared by the candidate range, the existence of a host at that degree and the bound on every feasible natural degree.",
+      "scope_and_credit": "This is the first requested value of Problem One by Fokam Souop and Bitjoka. The Lean existential certifies attainment and optimality. The manuscript separately requires reporting the numeral.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "076fe2ff39e2b23c0e6b69adffc1d519fa4f63a27908a499cd9f1a00daafa0c4",
+  "repository": "lean4human/L4H-20261212-024942-E337-MinimumAbelianCayleyHostDegreeOfCubicGraphH",
+  "reviewer_operation": "site-review-nK2RKcWm4tx0GVBuQnLUxXsPgyZrB1tDkjbISEJFiQ0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Problem One separately asks for the exact minimum for H. The frozen clauses cover the source graph, inverse-closed finite host, induced embedding, exact degree and optimality over all group orders. The target meets the attained-bound representation by using one natural degree for both the host witness and the universal inequality. The published bounds together with well-ordering imply the bare existence of a minimum in the interval. The manuscript therefore separately requires the actual numeral and a host and lower bound at that numeral. The fixed paper leaves that value open and separately establishes the minimum host order.",
+  "source_digest": "96c35cae7a018f89ce5196764c7a847b2d9f29f46163516ad88755485f94c4a9",
+  "target_id": "proposition"
+}
