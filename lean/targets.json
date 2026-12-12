@@ -24,6 +24,30 @@
           "value": "确定在有限阿贝尔凯莱图中诱导实现三正则图 H 时，每个宿主顶点所需的最少邻点数。"
         }
       },
+      "review": {
+        "boundary_cases": "The target allows disconnected Cayley hosts and nonzero involutions. Equal source vertices satisfy the extra Lean equivalence because adjacency is irreflexive and zero is excluded from the connection set.",
+        "correspondence": {
+          "conclusion": "The answer must specify one exact degree, exhibit a host attaining it and bound below the degree of every host by that same integer.",
+          "correspondence": "The Lean block and attachment relations encode the fixed graph. The existential degree satisfies the candidate range, a same-degree host predicate and an inequality for every degree with a host.",
+          "definitions": "Definition Four dot One gives the block. The construction before Proposition Four dot Nineteen and Figure Three fix H. Definitions Two dot One and Four dot Twenty-Four give the host convention and the minimum over all orders.",
+          "hypotheses": "The host group is finite and abelian. Its connection set is inverse closed and excludes zero. The source vertices are labelled injectively with adjacency equivalent to membership of the difference.",
+          "reviewer": "site-review-nK2RKcWm4tx0GVBuQnLUxXsPgyZrB1tDkjbISEJFiQ0",
+          "scope": "The first value in Problem One is independently requested for H. The numeral is an explicit manuscript deliverable. The Lean proposition expresses existence of an attained minimum in the specified interval.",
+          "source_statement": "Section Eight, Problem One first asks for the minimum degree for the cubic graph H, with three candidate integers from six to eight."
+        },
+        "dependencies": "The graph and host predicates are defined in the frozen target with Mathlib. The source definitions and reported outer bounds provide the literary context for the minimum problem.",
+        "domains": "The source graph has sixteen vertices. The host group ranges over every finite abelian group up to transport to a finite carrier. The degree ranges over natural numbers.",
+        "evidence": {
+          "audit_sha256": "451730abc30321b32f8d8440a7a6d21c2b853ec2a8834ddbb2e1c1aa773d8445",
+          "owner_pull_request": 1,
+          "proposal_sha256": "076fe2ff39e2b23c0e6b69adffc1d519fa4f63a27908a499cd9f1a00daafa0c4"
+        },
+        "nonvacuity": "Theorem Four dot Twenty-Two and Table One give an induced host of degree eight on a group of order thirty-six, so at least one feasible host exists.",
+        "preparer": "site-publication-df6c00eca38cdccd988b59f65b8bbd52a4c28048",
+        "reviewer": "site-review-nK2RKcWm4tx0GVBuQnLUxXsPgyZrB1tDkjbISEJFiQ0",
+        "source_sha256": "96c35cae7a018f89ce5196764c7a847b2d9f29f46163516ad88755485f94c4a9",
+        "target_digest": "91089c91b3fe713e37fd46f73fb7083fff872f24f320062bcd316b5b931a6248"
+      },
       "source": {
         "authors": [
           "Rigobert Fokam Souop",
@@ -35,7 +59,7 @@
         "revision": "df6c00eca38cdccd988b59f65b8bbd52a4c28048",
         "sha256": "96c35cae7a018f89ce5196764c7a847b2d9f29f46163516ad88755485f94c4a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "91089c91b3fe713e37fd46f73fb7083fff872f24f320062bcd316b5b931a6248"
     }
   }
